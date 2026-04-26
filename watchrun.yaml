@@ -1,0 +1,14 @@
+debounce: 500  # ms
+
+rules:
+  - pattern: "**/*.go"
+    run: "go test ./..."
+    cwd: "."
+    env:
+      GO_ENV: dev
+
+  - pattern: "**/*.js"
+    run: "node scripts/build.js"
+
+  - pattern: "**/*.css"
+    run: "npm run build:css"
