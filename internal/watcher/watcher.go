@@ -103,10 +103,15 @@ func addDirs(w *fsnotify.Watcher, root string) error {
 		if err != nil {
 			return nil
 		}
-		if d.IsDir() && !strings.HasPrefix(d.Name(), ".") {
-			return w.Add(path)
+		if !d.IsDir() {
+			return nil
 		}
-		return nil
+		// Skip hidden dirs like .git, but never skip the root itself —
+		// when root is ".", d.Name() is also "." which starts with ".".
+		if path != root && strings.HasPrefix(d.Name(), ".") {
+			return filepath.SkipDir
+		}
+		return w.Add(path)
 	})
 }
 

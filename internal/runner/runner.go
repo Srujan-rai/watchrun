@@ -135,3 +135,4 @@ func killGroup(cmd *exec.Cmd) {
 	}
 	_ = cmd.Process.Kill()
 }
+// test
